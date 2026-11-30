@@ -1,9 +1,12 @@
 const express = require('express');
+require('dotenv').config();
+const cors = require('cors');
 const pool = require('./db');
 
 const app = express();
 const PORT = 3000;
 
+app.use(cors({ origin: process.env.CLIENT_ORIGIN || 'http://localhost:5173' }));
 app.use(express.json());
 
 app.get('/', (req, res) => {
@@ -40,6 +43,14 @@ app.get('/reports', async (req, res) => {
   } catch (err) {
     res.status(500).json({ error: 'Failed to fetch reports' });
   }
+});
+
+app.use((err, req, res, next) => {
+  if (err.type === 'entity.parse.failed') {
+    return res.status(400).json({ error: 'Invalid JSON in request body' });
+  }
+  console.error(err);
+  res.status(500).json({ error: 'Something went wrong' });
 });
 
 app.listen(PORT, () => {
