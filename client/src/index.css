@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 :root {
   --text: #6b6375;
   --text-h: #08060d;
@@ -62,12 +63,26 @@
   box-sizing: border-box;
 }
 
+=======
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  line-height: 1.5;
+  color: #1f2937;
+  background: #f5f6f8;
+}
+
+>>>>>>> 7c3f9f23cfeb309e22ba5180b2944157bbf8f5ff
 body {
   margin: 0;
 }
 
 h1,
 h2 {
+<<<<<<< HEAD
   font-family: var(--heading);
   font-weight: 500;
   color: var(--text-h);
@@ -108,4 +123,17 @@ code {
   line-height: 135%;
   padding: 4px 8px;
   background: var(--code-bg);
+=======
+  margin: 0;
+}
+
+h1 {
+  margin-bottom: 24px;
+  font-size: 2rem;
+}
+
+h2 {
+  margin-bottom: 16px;
+  font-size: 1.4rem;
+>>>>>>> 7c3f9f23cfeb309e22ba5180b2944157bbf8f5ff
 }

@@ -1,8 +1,14 @@
+<<<<<<< HEAD
 import { useEffect, useState, type FormEvent } from 'react'
 import './App.css'
 
 const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:3000').replace(/\/+$/, '')
 
+=======
+import { useCallback, useEffect, useState, type FormEvent } from 'react'
+import './App.css'
+
+>>>>>>> 7c3f9f23cfeb309e22ba5180b2944157bbf8f5ff
 type Report = {
   id: number
   area: string
@@ -10,6 +16,7 @@ type Report = {
   created_at: string
 }
 
+<<<<<<< HEAD
 function formatDate(value: string) {
   const date = new Date(value)
   return Number.isNaN(date.getTime()) ? value : date.toLocaleString()
@@ -47,10 +54,51 @@ function App() {
 
     try {
       const res = await fetch(`${API_URL}/reports`, {
+=======
+const API_URL = import.meta.env.VITE_API_URL
+
+async function getErrorMessage(response: Response) {
+  try {
+    const data = (await response.json()) as { error?: string }
+    if (data.error) return data.error
+  } catch {
+    return `Request failed (${response.status})`
+  }
+  return `Request failed (${response.status})`
+}
+
+function App() {
+  const [area, setArea] = useState('')
+  const [description, setDescription] = useState('')
+  const [reports, setReports] = useState<Report[]>([])
+  const [error, setError] = useState('')
+
+  const loadReports = useCallback(async () => {
+    try {
+      const response = await fetch(`${API_URL}/reports`)
+      if (!response.ok) throw new Error(await getErrorMessage(response))
+      setReports((await response.json()) as Report[])
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not load reports')
+    }
+  }, [])
+
+  useEffect(() => {
+    void loadReports()
+  }, [loadReports])
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setError('')
+
+    try {
+      const response = await fetch(`${API_URL}/reports`, {
+>>>>>>> 7c3f9f23cfeb309e22ba5180b2944157bbf8f5ff
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ area, description }),
       })
+<<<<<<< HEAD
 
       if (!res.ok) {
         const body = await res.json().catch(() => null)
@@ -63,22 +111,41 @@ function App() {
       await loadReports()
     } catch {
       setFormError('Could not reach the server.')
+=======
+      if (!response.ok) throw new Error(await getErrorMessage(response))
+      setArea('')
+      setDescription('')
+      await loadReports()
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not submit report')
+>>>>>>> 7c3f9f23cfeb309e22ba5180b2944157bbf8f5ff
     }
   }
 
   return (
+<<<<<<< HEAD
     <main className="page">
       <h1>EMOP</h1>
       <p className="subtitle">Report an issue in your area and see what others have reported.</p>
+=======
+    <main className="app">
+      <h1>EMOP</h1>
+>>>>>>> 7c3f9f23cfeb309e22ba5180b2944157bbf8f5ff
 
       <form className="report-form" onSubmit={handleSubmit}>
         <label htmlFor="area">Area</label>
         <input
           id="area"
+<<<<<<< HEAD
           type="text"
           value={area}
           onChange={(event) => setArea(event.target.value)}
           placeholder="e.g. Hostel Block C"
+=======
+          value={area}
+          onChange={(event) => setArea(event.target.value)}
+          required
+>>>>>>> 7c3f9f23cfeb309e22ba5180b2944157bbf8f5ff
         />
 
         <label htmlFor="description">Description</label>
@@ -87,6 +154,7 @@ function App() {
           rows={4}
           value={description}
           onChange={(event) => setDescription(event.target.value)}
+<<<<<<< HEAD
           placeholder="Describe the issue"
         />
 
@@ -114,6 +182,37 @@ function App() {
           </li>
         ))}
       </ul>
+=======
+          required
+        />
+
+        <button type="submit">Submit</button>
+        {error && (
+          <p className="error" role="alert">
+            {error}
+          </p>
+        )}
+      </form>
+
+      <section className="reports">
+        <h2>Reports</h2>
+        {reports.length === 0 ? (
+          <p className="empty">No reports yet.</p>
+        ) : (
+          <ul className="report-list">
+            {reports.map((report) => (
+              <li className="report" key={report.id}>
+                <h3>{report.area}</h3>
+                <p>{report.description}</p>
+                <time dateTime={report.created_at}>
+                  {new Date(report.created_at).toLocaleString()}
+                </time>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+>>>>>>> 7c3f9f23cfeb309e22ba5180b2944157bbf8f5ff
     </main>
   )
 }
