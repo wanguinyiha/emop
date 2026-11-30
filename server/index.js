@@ -8,11 +8,7 @@ const app = express();
 const PORT = 3000;
 const clientOrigin = process.env.CLIENT_ORIGIN || 'http://localhost:5173';
 
-<<<<<<< HEAD
-app.use(cors({ origin: process.env.CLIENT_ORIGIN || 'http://localhost:5173' }));
-=======
 app.use(cors({ origin: clientOrigin }));
->>>>>>> 7c3f9f23cfeb309e22ba5180b2944157bbf8f5ff
 app.use(express.json());
 
 app.get('/', (req, res) => {
@@ -55,10 +51,7 @@ app.use((err, req, res, next) => {
   if (err.type === 'entity.parse.failed') {
     return res.status(400).json({ error: 'Invalid JSON in request body' });
   }
-<<<<<<< HEAD
-=======
 
->>>>>>> 7c3f9f23cfeb309e22ba5180b2944157bbf8f5ff
   console.error(err);
   res.status(500).json({ error: 'Something went wrong' });
 });
